@@ -47,7 +47,7 @@ Proyecto personal: plataforma SaaS multi-tenant de agenda digital para profesion
 
 Fue diseñada y construida de punta a punta con .NET 8, Angular 22, PostgreSQL, Docker, RabbitMQ y microservicios, utilizando agentes de IA como parte del proceso de desarrollo.
 
-### Consultorio One (antes SIC)
+### Consultorio Uno (antes SIC)
 
 Proyecto propio de gestión para consultorios. Nació en 1998 como SIC, en Visual Basic 6 y Access, y fue la tesis final de Ingeniería en Informática (calificada con 10). Hoy se está migrando a una plataforma multi-tenant con microservicios (.NET 10, Angular, RabbitMQ, PostgreSQL, MinIO), con versión web y mobile. No está a la venta: contar poco.
 
