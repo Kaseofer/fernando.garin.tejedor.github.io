@@ -1,49 +1,175 @@
 ---
-const teroPhoto = `${import.meta.env.BASE_URL}/images/tero-gestion-de-turnos.png`;
-const consultorioPhoto = `${import.meta.env.BASE_URL}/images/consultorio-one-consulta.png`;
-const carritoPhoto = `${import.meta.env.BASE_URL}/images/carrito365-multi-negocio.png`;
-const luliPhoto = `${import.meta.env.BASE_URL}/images/lulis-photocard.png`;
-const projects: { number: string; title: string; subtitle: string; text: string; tags: string[]; accent: string; photo: string; alt: string; link?: string }[] = [
+const base = import.meta.env.BASE_URL;
+const img = (file: string) => `${base}/images/${file}`;
+const gal = (file: string) => `${base}/images/proyectos/${file}`;
+
+interface Slide { src: string; caption: string }
+interface Project {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  text: string;
+  tags: string[];
+  accent: string;
+  photo: string;
+  alt: string;
+  link?: string;
+  gallery: Slide[];
+  idea: string;
+  features: string[];
+  tech: string[];
+  techniques: string[];
+  status: string;
+}
+
+const projects: Project[] = [
   {
+    id: 'tero',
     number: '01',
     title: 'Tero — Gestión de turnos multi-rubro',
     subtitle: 'Proyecto personal',
     text: 'Plataforma SaaS multi-tenant de gestión de turnos multi-rubro: cada organización (salud, estética, bienestar, servicios profesionales) con su agenda, sus profesionales y sus clientes. Reserva online, portal de autogestión para el cliente (con familiares a cargo), dashboard operativo del profesional con disponibilidad en tiempo real, motivos de turno configurables, notas y recordatorios, y notificaciones por email y WhatsApp. Diseñada y construida de punta a punta dirigiendo agentes de IA (Claude Code, Codex).',
-    tags: ['.NET 8', 'Angular 22', 'PostgreSQL', 'Docker', 'RabbitMQ', 'Microservicios'],
+    tags: ['.NET 10', 'Angular 22', 'PostgreSQL', 'Docker', 'RabbitMQ', 'Microservicios'],
     accent: 'cyan',
-    photo: teroPhoto,
+    photo: img('tero-gestion-de-turnos.png'),
     alt: 'Tero: gestión de turnos multi-rubro, con turnos confirmados de distintas organizaciones (datos de ejemplo)',
+    gallery: [
+      { src: img('tero-gestion-de-turnos.png'), caption: 'Turnos confirmados de distintas organizaciones y rubros (datos de ejemplo).' },
+    ],
+    idea: 'Un mismo sistema de turnos para organizaciones de rubros distintos —salud, estética, bienestar, servicios profesionales—, cada una con su agenda, sus profesionales y sus clientes, y con los datos de cada organización aislados del resto.',
+    features: [
+      'Reserva de turnos online.',
+      'Portal de autogestión para el cliente, con familiares a cargo.',
+      'Dashboard operativo del profesional con disponibilidad en tiempo real.',
+      'Motivos de turno configurables, notas y recordatorios.',
+      'Notificaciones por email y WhatsApp.',
+      'Backoffice para la organización y portal para el cliente.',
+    ],
+    tech: ['.NET 10', 'ASP.NET Core Web API', 'Entity Framework Core', '.NET Aspire', 'Angular 22', 'PostgreSQL', 'RabbitMQ', 'Docker'],
+    techniques: [
+      'Microservicios independientes (autenticación, turnos, documentos, mensajería y WhatsApp), cada uno en su propio repositorio.',
+      'Regla de arquitectura: un servicio nunca referencia a otro; se comunican por eventos en RabbitMQ o por HTTP.',
+      'Multi-tenant con filtro global por organización en EF Core.',
+      'Paquetes NuGet compartidos para contratos, mensajería, persistencia y configuración común.',
+      'Orquestación local, health checks y telemetría con .NET Aspire.',
+      'Decisiones de arquitectura registradas (ADR).',
+      'Desarrollo dirigiendo agentes de IA (Claude Code, Codex).',
+    ],
+    status: 'En desarrollo.',
   },
   {
+    id: 'consultorio-one',
     number: '02',
     title: 'Consultorio One',
     subtitle: 'Proyecto propio · 1998 – actualidad',
     text: 'Gestión para consultorios. Nació en 1998 como SIC, en Visual Basic 6 y Access, y fue mi tesis final de Ingeniería en Informática (calificada con 10). Hoy lo estoy migrando a una plataforma multi-tenant con microservicios, con versión web y mobile.',
     tags: ['.NET 10', 'Angular', 'RabbitMQ', 'PostgreSQL', 'MinIO'],
     accent: 'violet',
-    photo: consultorioPhoto,
+    photo: img('consultorio-one-consulta.png'),
     alt: 'Mockup de la consulta en curso en Consultorio One (datos de ejemplo)',
+    gallery: [
+      { src: img('consultorio-one-consulta.png'), caption: 'Consulta en curso (mockup con datos de ejemplo).' },
+    ],
+    idea: 'Gestión integral para consultorios. Nació en 1998 como SIC y fue mi tesis final de Ingeniería en Informática, calificada con 10.',
+    features: [
+      'Consulta en curso e historia clínica del paciente.',
+      'Versión web y mobile.',
+      'Plataforma multi-tenant.',
+    ],
+    tech: ['.NET 10', 'Angular', 'RabbitMQ', 'PostgreSQL', 'MinIO'],
+    techniques: [
+      'Migración de un sistema legacy en Visual Basic 6 y Access a una arquitectura moderna.',
+      'Microservicios comunicados por mensajería con RabbitMQ.',
+      'Almacenamiento de archivos en MinIO.',
+    ],
+    status: 'En migración.',
   },
   {
+    id: 'carrito365',
     number: '03',
     title: 'Carrito365 — E-commerce multi-tenant',
     subtitle: 'Proyecto propio · en desarrollo',
     text: 'Plataforma de tiendas online para pymes y comercios de cualquier rubro: almacenes, verdulerías, dietéticas, boutiques. Cada negocio tiene su tienda con su marca, catálogo y opciones de entrega. Promociones (2x1, 3x2, descuentos), venta por unidad o por peso, carrito con cálculo automático, compra en pasos, mapas y geolocalización, y backoffice de pedidos, precios y avisos. Hoy es un prototipo funcional en Angular; el backend está en camino.',
     tags: ['Angular 22', 'TypeScript', 'Leaflet', 'Docker', 'Multi-tenant'],
     accent: 'blue',
-    photo: carritoPhoto,
+    photo: img('carrito365-multi-negocio.png'),
     alt: 'Carrito365: una plataforma con tiendas de distintos rubros, cada una con su marca (datos de ejemplo)',
+    gallery: [
+      { src: gal('carrito365-01-portada.jpg'), caption: 'Cada negocio con su propia tienda online, en computadora y celular.' },
+      { src: gal('carrito365-02-multi-negocio.jpg'), caption: 'Una plataforma, muchos negocios: cada tienda con su marca y gestión centralizada.' },
+      { src: gal('carrito365-03-tienda-y-compra.jpg'), caption: 'Tienda, carrito con promociones, dirección de entrega y pedido confirmado.' },
+      { src: gal('carrito365-04-mini-mercado.jpg'), caption: 'Almacén de barrio: catálogo, ofertas, carrito y entrega a domicilio.' },
+      { src: gal('carrito365-05-comercios-locales.jpg'), caption: 'Verdulería y dietética sobre la misma plataforma, cada una con su identidad.' },
+      { src: gal('carrito365-06-tu-marca.jpg'), caption: 'Tu negocio, tu marca: catálogo, precios, promociones y pedidos.' },
+      { src: gal('carrito365-07-boutique.jpg'), caption: 'La misma base adaptada a una boutique de moda.' },
+    ],
+    idea: 'Que un comercio chico o mediano tenga su tienda online sin desarrollar un sistema desde cero. Reúne dos espacios: la tienda donde compran los clientes y el backoffice donde el comercio administra artículos, precios, contenido y pedidos, hasta la entrega.',
+    features: [
+      'Tienda personalizable: nombre, logo, colores, categorías, marcas y contacto.',
+      'Promociones: descuentos, 2x1 y 3x2, con cálculo automático en el carrito.',
+      'Venta por unidad o por peso, con porciones estimadas para carnicería y verdulería.',
+      'Compra en cinco pasos: carrito y reemplazos, pago, entrega, receptor y revisión.',
+      'Búsqueda de direcciones con sugerencias y selección en el mapa.',
+      'Precios inmediatos o programados.',
+      'Preparación de pedidos, faltantes, despacho y código de entrega.',
+      'Agenda de entregas con días, horarios, cupos y tarifas.',
+      'Tres perfiles: cliente, gestión y administrador.',
+    ],
+    tech: ['Angular 22', 'TypeScript 6', 'Angular Signals', 'RxJS', 'SCSS', 'Leaflet', 'OpenStreetMap', 'Nginx', 'Docker Compose', 'Playwright'],
+    techniques: [
+      'Componentes standalone y carga de pantallas por ruta.',
+      'Estado reactivo con Signals y RxJS.',
+      'Adaptadores de datos que separan la demo de los contratos HTTP previstos para la API.',
+      'Diseño responsive para computadora, tablet y celular.',
+      'Temas de color configurables por comercio.',
+      'Pruebas de recorridos de navegador con Playwright.',
+      'Ejecución en contenedores con Docker y Nginx.',
+    ],
+    status: 'Prototipo funcional del frontend. Backend, base de datos y pagos reales en camino.',
   },
   {
+    id: 'lulis-photocard',
     number: '04',
     title: "Luli's PhotoCard — Creador de photocards",
     subtitle: 'Proyecto propio · publicado',
     text: 'Aplicación web para crear, editar, organizar e imprimir photocards personalizadas, con frente y dorso. Editor de fotos con brillo, contraste, sombras e intensidad de color, zoom y rotación; colecciones por grupo y álbum; armado automático de hojas A4 y exportación a PDF listo para imprimir en doble faz. Funciona sin conexión e instalable en el celular; las fotos quedan en el navegador y, si se inicia sesión con el correo, se sincronizan en la nube.',
     tags: ['JavaScript', 'Canvas 2D', 'IndexedDB', 'Supabase', 'jsPDF', 'PWA'],
     accent: 'cyan',
-    photo: luliPhoto,
+    photo: img('lulis-photocard.png'),
     alt: "Luli's PhotoCard en computadora y celular: colección de photocards y editor de foto",
     link: 'https://kaseofer.github.io/MyFotoCardsApp/',
+    gallery: [
+      { src: gal('lulis-01-portada.jpg'), caption: 'Crear, personalizar, coleccionar e imprimir, en computadora y celular.' },
+      { src: gal('lulis-02-editor.jpg'), caption: 'Editor de fotos: brillo, contraste, sombras, intensidad de color, zoom y rotación.' },
+      { src: gal('lulis-03-diseno-tarjeta.jpg'), caption: 'Diseño de la tarjeta: frente y dorso, encuadre y controles de imagen.' },
+      { src: gal('lulis-04-colecciones.jpg'), caption: 'Colecciones organizadas por artista, grupo y álbum.' },
+      { src: gal('lulis-05-impresion.jpg'), caption: 'Hojas A4 armadas solas y PDF listo para imprimir en doble faz.' },
+      { src: gal('lulis-06-presentacion.jpg'), caption: 'Colecciones, edición de fotos, frente y dorso, e impresión.' },
+    ],
+    idea: 'Una herramienta simple, pensada también para chicos, para armar photocards propias —tipo K-pop— con frente y dorso, guardarlas en colecciones e imprimirlas en casa o en una imprenta.',
+    features: [
+      'Editor de fotos con brillo, contraste, sombras e intensidad de color, zoom y rotación.',
+      'Dorsos con diseños listos o personalizados: dibujos, colores, logos, textos y numeración.',
+      'Colecciones por artista, grupo y álbum, con portada, duplicado y orden arrastrando.',
+      'Recorte de tarjetas desde un collage y quitar un color de fondo.',
+      'Impresión en A4 o Carta, en varios tamaños de tarjeta, con sangrado, marcas de corte y dorsos espejados.',
+      'Exportación a PDF y opción de compartirlo directo a WhatsApp, mail o Drive.',
+      'Cuenta con el correo y sincronización en la nube entre dispositivos.',
+      'Funciona sin conexión y se instala como app en el celular.',
+    ],
+    tech: ['HTML, CSS y JavaScript sin frameworks', 'Canvas 2D', 'IndexedDB', 'Supabase', 'jsPDF', 'Service Worker', 'PWA', 'heic2any'],
+    techniques: [
+      'Offline first: guarda primero en el dispositivo y sincroniza con la nube cuando vuelve la conexión.',
+      'Resolución de conflictos: si dos dispositivos cambiaron lo mismo, conserva ambas versiones.',
+      'Ajustes de imagen no destructivos: la foto original no se modifica.',
+      'Exportación a 300 ppp con aviso de fotos de baja resolución.',
+      'Memoria liviana: miniaturas en pantalla y fotos completas solo al editar o imprimir.',
+      'Guardado automático y deshacer.',
+      'Compatibilidad con Safari en iPhone y conversión de fotos HEIC.',
+      'Diálogos accesibles desde el teclado.',
+    ],
+    status: 'Publicado y en uso.',
   },
 ];
 ---
@@ -53,24 +179,183 @@ const projects: { number: string; title: string; subtitle: string; text: string;
     <div class="projects-grid">{projects.map((project) => (
       <article class={`project-card ${project.accent}`}>
         <div class="project-top"><span>{project.number}</span><span>{project.subtitle}</span></div>
-        <div class="project-visual project-visual-photo"><img src={project.photo} alt={project.alt} width="600" height="180" loading="lazy" /></div>
+        <button class="project-visual project-visual-photo project-open" type="button" data-open={project.id} aria-label={`Ver detalle de ${project.title}`}>
+          <img src={project.photo} alt={project.alt} width="600" height="240" loading="lazy" />
+          <strong class="project-count">{project.gallery.length > 1 ? `${project.gallery.length} imágenes · Ver galería` : 'Ver detalle'}</strong>
+        </button>
         <h3>{project.title}</h3>
         <p>{project.text}</p>
         <div class="tags">{project.tags.map((tag) => <span>{tag}</span>)}</div>
-        {project.link && <a class="project-link" href={project.link} target="_blank" rel="noreferrer">Ver la aplicación →</a>}
+        <div class="project-actions">
+          <button class="project-more" type="button" data-open={project.id}>Ver detalle del proyecto →</button>
+          {project.link && <a class="project-link" href={project.link} target="_blank" rel="noreferrer">Ver la aplicación ↗</a>}
+        </div>
       </article>
     ))}</div>
   </div>
+
+  {projects.map((project) => (
+    <dialog class={`pd ${project.accent}`} id={`pd-${project.id}`} aria-labelledby={`pd-title-${project.id}`}>
+      <div class="pd-inner">
+        <header class="pd-head">
+          <div>
+            <p class="pd-kicker">{project.number} · {project.subtitle}</p>
+            <h3 id={`pd-title-${project.id}`}>{project.title}</h3>
+          </div>
+          <button class="pd-close" type="button" data-close aria-label="Cerrar">✕</button>
+        </header>
+
+        <div class="pd-gallery" data-gallery>
+          <div class="pd-stage">
+            {project.gallery.map((slide, i) => (
+              <img class={`pd-slide${i === 0 ? ' is-active' : ''}`} src={slide.src} alt={slide.caption} loading="lazy" decoding="async" />
+            ))}
+            {project.gallery.length > 1 && <>
+              <button class="pd-nav pd-prev" type="button" data-prev aria-label="Imagen anterior">‹</button>
+              <button class="pd-nav pd-next" type="button" data-next aria-label="Imagen siguiente">›</button>
+            </>}
+          </div>
+          <div class="pd-caption">
+            <span data-caption>{project.gallery[0].caption}</span>
+            {project.gallery.length > 1 && <span class="pd-counter" data-counter>1 / {project.gallery.length}</span>}
+          </div>
+          {project.gallery.length > 1 && (
+            <div class="pd-thumbs">
+              {project.gallery.map((slide, i) => (
+                <button class={`pd-thumb${i === 0 ? ' is-active' : ''}`} type="button" data-go={i} aria-label={`Ver imagen ${i + 1}`}>
+                  <img src={slide.src} alt="" loading="lazy" decoding="async" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div class="pd-body">
+          <div>
+            <h4>-&gt; I D E A &lt;-</h4>
+            <p>{project.idea}</p>
+            <h4>-&gt; F U N C I O N A L I D A D E S &lt;-</h4>
+            <ul>{project.features.map((f) => <li>{f}</li>)}</ul>
+          </div>
+          <div>
+            <h4>-&gt; T E C N O L O G Í A S &lt;-</h4>
+            <div class="tags pd-tags">{project.tech.map((t) => <span>{t}</span>)}</div>
+            <h4>-&gt; T É C N I C A S &lt;-</h4>
+            <ul>{project.techniques.map((t) => <li>{t}</li>)}</ul>
+            <h4>-&gt; E S T A D O &lt;-</h4>
+            <p>{project.status}</p>
+            {project.link && <a class="button button-small" href={project.link} target="_blank" rel="noreferrer">Ver la aplicación ↗</a>}
+          </div>
+        </div>
+      </div>
+    </dialog>
+  ))}
 </section>
+
+<script>
+  document.querySelectorAll<HTMLDialogElement>('dialog.pd').forEach((dialog) => {
+    const slides = [...dialog.querySelectorAll<HTMLImageElement>('.pd-slide')];
+    const thumbs = [...dialog.querySelectorAll<HTMLButtonElement>('.pd-thumb')];
+    const caption = dialog.querySelector<HTMLElement>('[data-caption]');
+    const counter = dialog.querySelector<HTMLElement>('[data-counter]');
+    let current = 0;
+    const show = (i: number) => {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('is-active', k === current));
+      thumbs.forEach((t, k) => t.classList.toggle('is-active', k === current));
+      if (caption) caption.textContent = slides[current].alt;
+      if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+      thumbs[current]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    dialog.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
+    dialog.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));
+    thumbs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+    dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('keydown', (e) => {
+      if (slides.length < 2) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+    });
+    let x0: number | null = null;
+    const stage = dialog.querySelector<HTMLElement>('.pd-stage');
+    stage?.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage?.addEventListener('touchend', (e) => {
+      if (x0 === null || slides.length < 2) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  });
+  document.querySelectorAll<HTMLElement>('[data-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dialog = document.getElementById(`pd-${btn.dataset.open}`) as HTMLDialogElement | null;
+      if (!dialog) return;
+      document.documentElement.style.overflow = 'hidden';
+      dialog.showModal();
+    });
+  });
+</script>
 
 <style>
   /* cuatro proyectos: grilla de 2 × 2 con imágenes más altas */
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .projects-grid :global(.project-visual-photo) { height: 240px; }
-  .project-link { display: inline-block; margin-top: 16px; color: #8fb6ff; font-size: .78rem; font-weight: 700; }
+  .project-card { display: flex; flex-direction: column; }
+  .project-card > p { flex-grow: 0; }
+  .project-open { position: relative; width: calc(100% + 40px); height: 240px; padding: 0; border-left: 0; border-right: 0; cursor: zoom-in; font: inherit; color: inherit; }
+  .project-open img { transition: transform .4s ease; }
+  .project-open:hover img { transform: scale(1.03); }
+  .project-count { position: absolute; right: 12px; bottom: 12px; padding: 5px 11px; border: 1px solid #ffffff2e; border-radius: 99px; background: #07111fd9; color: #dbe7f5; font-size: .68rem; font-weight: 700; letter-spacing: .02em; backdrop-filter: blur(8px); }
+  .project-actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: auto; padding-top: 18px; }
+  .project-more { padding: 0; border: 0; background: none; color: #fff; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
+  .project-more:hover { color: #8fb6ff; }
+  .project-link { color: #8fb6ff; font-size: .78rem; font-weight: 700; }
   .project-link:hover { color: #fff; }
+
+  /* ventana de detalle */
+  .pd { width: min(1120px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: #0a1726; color: var(--text); overflow: hidden; }
+  .pd::backdrop { background: #02070fd1; backdrop-filter: blur(4px); }
+  .pd-inner { max-height: calc(100dvh - 34px); overflow-y: auto; overscroll-behavior: contain; }
+  .pd-head { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 22px; background: #0a1726f2; border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+  .pd-head h3 { margin: 0; font-size: 1.25rem; }
+  .pd-kicker { margin: 0 0 2px; color: #98abc1; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; }
+  .pd-close { flex-shrink: 0; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 8px; background: #0d1d2f; color: #fff; font-size: 1rem; cursor: pointer; }
+  .pd-close:hover { border-color: #4489ff; }
+  .pd-gallery { padding: 18px 22px 0; }
+  .pd-stage { position: relative; aspect-ratio: 3 / 2; max-height: 62dvh; margin: auto; border-radius: 10px; overflow: hidden; background: #050b14; }
+  .pd-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .35s ease; }
+  .pd-slide.is-active { opacity: 1; }
+  .pd-nav { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border: 1px solid #ffffff3d; border-radius: 50%; background: #07111fc7; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; backdrop-filter: blur(6px); }
+  .pd-nav:hover { background: #2878ff; border-color: #2878ff; }
+  .pd-prev { left: 12px; }
+  .pd-next { right: 12px; }
+  .pd-caption { display: flex; justify-content: space-between; gap: 16px; padding: 10px 2px; color: #b9c9db; font-size: .8rem; }
+  .pd-counter { flex-shrink: 0; color: #7f93aa; font-variant-numeric: tabular-nums; }
+  .pd-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; scrollbar-color: #2b4060 transparent; }
+  .pd-thumb { flex: 0 0 104px; height: 68px; padding: 0; border: 2px solid transparent; border-radius: 7px; overflow: hidden; background: #050b14; opacity: .55; cursor: pointer; transition: .2s; }
+  .pd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pd-thumb:hover { opacity: .85; }
+  .pd-thumb.is-active { opacity: 1; border-color: #2878ff; }
+  .pd-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; padding: 22px 22px 28px; }
+  .pd-body h4 { margin: 18px 0 8px; color: #8fb6ff; font-family: ui-monospace, Consolas, monospace; font-size: .72rem; font-weight: 700; letter-spacing: .06em; }
+  .pd-body > div > h4:first-child { margin-top: 0; }
+  .pd-body p, .pd-body li { color: var(--muted); font-size: .84rem; }
+  .pd-body ul { margin: 0; padding-left: 18px; }
+  .pd-body li { margin-bottom: 5px; }
+  .pd-tags span { font-size: .72rem; }
+  .pd-body .button { margin-top: 8px; }
+
   @media (max-width: 760px) {
     .projects-grid { grid-template-columns: 1fr; }
-    .projects-grid :global(.project-visual-photo) { height: 190px; }
+    .project-open { height: 190px; }
+    .pd { inset: 0; margin: 0; width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border: 0; border-radius: 0; }
+    .pd-inner { max-height: 100dvh; }
+    .pd-gallery { padding: 12px 12px 0; }
+    .pd-head { padding: 12px 14px; }
+    .pd-head h3 { font-size: 1.05rem; }
+    .pd-nav { width: 36px; height: 36px; font-size: 1.3rem; }
+    .pd-thumb { flex-basis: 76px; height: 50px; }
+    .pd-body { grid-template-columns: 1fr; gap: 8px; padding: 16px 16px 24px; }
   }
 </style>
