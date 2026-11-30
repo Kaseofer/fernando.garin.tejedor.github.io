@@ -66,16 +66,24 @@ const projects: Project[] = [
     text: 'Gestión para consultorios. Nació en 1998 como SIC, en Visual Basic 6 y Access, y fue mi tesis final de Ingeniería en Informática (calificada con 10). Hoy lo estoy migrando a una plataforma multi-tenant con microservicios, con versión web y mobile.',
     tags: ['.NET 10', 'Angular', 'RabbitMQ', 'PostgreSQL', 'MinIO'],
     accent: 'violet',
-    photo: img('consultorio-one-consulta.png'),
-    alt: 'Mockup de la consulta en curso en Consultorio One (datos de ejemplo)',
+    photo: gal('consultorio-02-pacientes.jpg'),
+    alt: 'Consultorio Uno: listado de pacientes en computadora (datos de ejemplo)',
     gallery: [
+      { src: gal('consultorio-01-presentacion.jpg'), caption: 'Pacientes, consultas, historia clínica e informes en una sola plataforma.' },
+      { src: gal('consultorio-02-pacientes.jpg'), caption: 'Listado de pacientes con cobertura, última consulta y próximo turno (datos de ejemplo).' },
+      { src: gal('consultorio-03-ficha-paciente.jpg'), caption: 'Ficha del paciente: datos personales, antecedentes, alergias, medicación y últimas consultas.' },
+      { src: gal('consultorio-04-historia-clinica.jpg'), caption: 'Historia clínica: consulta actual, diagnósticos, tratamiento, indicadores y línea de tiempo.' },
       { src: img('consultorio-one-consulta.png'), caption: 'Consulta en curso (mockup con datos de ejemplo).' },
     ],
-    idea: 'Gestión integral para consultorios. Nació en 1998 como SIC y fue mi tesis final de Ingeniería en Informática, calificada con 10.',
+    idea: 'Gestión integral para consultorios: pacientes, consultas e historia clínica en un solo lugar. Nació en 1998 como SIC y fue mi tesis final de Ingeniería en Informática, calificada con 10.',
     features: [
-      'Consulta en curso e historia clínica del paciente.',
-      'Versión web y mobile.',
-      'Plataforma multi-tenant.',
+      'Gestión de pacientes: datos, antecedentes y contacto.',
+      'Consultas con evolución, diagnósticos y tratamientos.',
+      'Historia clínica digital con línea de tiempo e indicadores.',
+      'Turnos y agenda.',
+      'Recetas e indicaciones.',
+      'Informes de actividad del consultorio.',
+      'Versión web y mobile, sobre una plataforma multi-tenant.',
     ],
     tech: ['.NET 10', 'Angular', 'RabbitMQ', 'PostgreSQL', 'MinIO'],
     techniques: [
@@ -288,10 +296,17 @@ const projects: Project[] = [
     });
     dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
   });
+  // Precarga: al acercarse a la tarjeta (mouse o foco) se piden las imágenes de su galería.
+  const preload = (id?: string) => {
+    document.querySelectorAll<HTMLImageElement>(`#pd-${id} img[loading="lazy"]`).forEach((im) => { im.loading = 'eager'; });
+  };
   document.querySelectorAll<HTMLElement>('[data-open]').forEach((btn) => {
+    btn.addEventListener('pointerenter', () => preload(btn.dataset.open), { once: true });
+    btn.addEventListener('focus', () => preload(btn.dataset.open), { once: true });
     btn.addEventListener('click', () => {
       const dialog = document.getElementById(`pd-${btn.dataset.open}`) as HTMLDialogElement | null;
       if (!dialog) return;
+      preload(btn.dataset.open);
       document.documentElement.style.overflow = 'hidden';
       dialog.showModal();
     });
