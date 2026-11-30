@@ -2,7 +2,8 @@
 const teroPhoto = `${import.meta.env.BASE_URL}/images/tero-gestion-de-turnos.png`;
 const consultorioPhoto = `${import.meta.env.BASE_URL}/images/consultorio-one-consulta.png`;
 const carritoPhoto = `${import.meta.env.BASE_URL}/images/carrito365-multi-negocio.png`;
-const projects = [
+const luliPhoto = `${import.meta.env.BASE_URL}/images/lulis-photocard.png`;
+const projects: { number: string; title: string; subtitle: string; text: string; tags: string[]; accent: string; photo: string; alt: string; link?: string }[] = [
   {
     number: '01',
     title: 'Tero — Gestión de turnos multi-rubro',
@@ -33,6 +34,17 @@ const projects = [
     photo: carritoPhoto,
     alt: 'Carrito365: una plataforma con tiendas de distintos rubros, cada una con su marca (datos de ejemplo)',
   },
+  {
+    number: '04',
+    title: "Luli's PhotoCard — Creador de photocards",
+    subtitle: 'Proyecto propio · publicado',
+    text: 'Aplicación web para crear, editar, organizar e imprimir photocards personalizadas, con frente y dorso. Editor de fotos con brillo, contraste, sombras e intensidad de color, zoom y rotación; colecciones por grupo y álbum; armado automático de hojas A4 y exportación a PDF listo para imprimir en doble faz. Funciona sin conexión e instalable en el celular; las fotos quedan en el navegador y, si se inicia sesión con el correo, se sincronizan en la nube.',
+    tags: ['JavaScript', 'Canvas 2D', 'IndexedDB', 'Supabase', 'jsPDF', 'PWA'],
+    accent: 'cyan',
+    photo: luliPhoto,
+    alt: "Luli's PhotoCard en computadora y celular: colección de photocards y editor de foto",
+    link: 'https://kaseofer.github.io/MyFotoCardsApp/',
+  },
 ];
 ---
 <section class="section" id="proyectos">
@@ -45,13 +57,20 @@ const projects = [
         <h3>{project.title}</h3>
         <p>{project.text}</p>
         <div class="tags">{project.tags.map((tag) => <span>{tag}</span>)}</div>
+        {project.link && <a class="project-link" href={project.link} target="_blank" rel="noreferrer">Ver la aplicación →</a>}
       </article>
     ))}</div>
   </div>
 </section>
 
 <style>
-  .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 1020px) { .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 700px) { .projects-grid { grid-template-columns: 1fr; } }
+  /* cuatro proyectos: grilla de 2 × 2 con imágenes más altas */
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects-grid :global(.project-visual-photo) { height: 240px; }
+  .project-link { display: inline-block; margin-top: 16px; color: #8fb6ff; font-size: .78rem; font-weight: 700; }
+  .project-link:hover { color: #fff; }
+  @media (max-width: 760px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .projects-grid :global(.project-visual-photo) { height: 190px; }
+  }
 </style>
