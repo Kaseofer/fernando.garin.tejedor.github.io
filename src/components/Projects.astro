@@ -1,6 +1,7 @@
 ---
 const teroPhoto = `${import.meta.env.BASE_URL}/images/tero-gestion-de-turnos.png`;
 const consultorioPhoto = `${import.meta.env.BASE_URL}/images/consultorio-one-consulta.png`;
+const carritoPhoto = `${import.meta.env.BASE_URL}/images/carrito365-multi-negocio.png`;
 const projects = [
   {
     number: '01',
@@ -22,6 +23,16 @@ const projects = [
     photo: consultorioPhoto,
     alt: 'Mockup de la consulta en curso en Consultorio One (datos de ejemplo)',
   },
+  {
+    number: '03',
+    title: 'Carrito365 — E-commerce multi-tenant',
+    subtitle: 'Proyecto propio · en desarrollo',
+    text: 'Plataforma de tiendas online para pymes y comercios de cualquier rubro: almacenes, verdulerías, dietéticas, boutiques. Cada negocio tiene su tienda con su marca, catálogo y opciones de entrega. Promociones (2x1, 3x2, descuentos), venta por unidad o por peso, carrito con cálculo automático, compra en pasos, mapas y geolocalización, y backoffice de pedidos, precios y avisos. Hoy es un prototipo funcional en Angular; el backend está en camino.',
+    tags: ['Angular 22', 'TypeScript', 'Leaflet', 'Docker', 'Multi-tenant'],
+    accent: 'blue',
+    photo: carritoPhoto,
+    alt: 'Carrito365: una plataforma con tiendas de distintos rubros, cada una con su marca (datos de ejemplo)',
+  },
 ];
 ---
 <section class="section" id="proyectos">
@@ -40,7 +51,7 @@ const projects = [
 </section>
 
 <style>
-  /* dos proyectos: mantener el ancho de tarjeta, no estirar a 3 columnas */
-  .projects-grid { grid-template-columns: repeat(2, minmax(0, 380px)); }
-  @media (max-width: 820px) { .projects-grid { grid-template-columns: 1fr; } }
+  .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1020px) { .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .projects-grid { grid-template-columns: 1fr; } }
 </style>
