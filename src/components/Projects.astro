@@ -20,7 +20,6 @@ interface Project {
   features: string[];
   tech: string[];
   techniques: string[];
-  status: string;
 }
 
 const projects: Project[] = [
@@ -57,7 +56,6 @@ const projects: Project[] = [
       'Decisiones de arquitectura registradas (ADR).',
       'Desarrollo dirigiendo agentes de IA (Claude Code, Codex).',
     ],
-    status: 'En desarrollo.',
   },
   {
     id: 'consultorio-one',
@@ -92,13 +90,12 @@ const projects: Project[] = [
       'Microservicios comunicados por mensajería con RabbitMQ.',
       'Almacenamiento de archivos en MinIO.',
     ],
-    status: 'En migración.',
   },
   {
     id: 'carrito365',
     number: '03',
     title: 'Carrito365 — E-commerce multi-tenant',
-    subtitle: 'Proyecto propio · en desarrollo',
+    subtitle: 'Proyecto propio',
     text: 'Tiendas online para comercios de cualquier rubro: cada negocio con su marca, su catálogo, sus promociones y sus entregas, sobre una misma plataforma.',
     tags: ['Angular 22', 'TypeScript', 'Leaflet', 'Docker', 'Multi-tenant'],
     accent: 'blue',
@@ -136,13 +133,12 @@ const projects: Project[] = [
       'Pruebas de recorridos de navegador con Playwright.',
       'Ejecución en contenedores con Docker y Nginx.',
     ],
-    status: 'Prototipo funcional del frontend. Backend, base de datos y pagos reales en camino.',
   },
   {
     id: 'lulis-photocard',
     number: '04',
     title: "Luli's PhotoCard — Creador de photocards",
-    subtitle: 'Proyecto propio · publicado',
+    subtitle: 'Proyecto propio',
     text: 'Crear, editar, coleccionar e imprimir photocards con frente y dorso, desde la computadora o el celular, incluso sin conexión.',
     tags: ['JavaScript', 'Canvas 2D', 'IndexedDB', 'Supabase', 'jsPDF', 'PWA'],
     accent: 'cyan',
@@ -179,7 +175,6 @@ const projects: Project[] = [
       'Compatibilidad con Safari en iPhone y conversión de fotos HEIC.',
       'Diálogos accesibles desde el teclado.',
     ],
-    status: 'Publicado y en uso.',
   },
 ];
 ---
@@ -242,18 +237,16 @@ const projects: Project[] = [
 
         <div class="pd-body">
           <div>
-            <h4>-&gt; I D E A &lt;-</h4>
+            <h4>Idea</h4>
             <p>{project.idea}</p>
-            <h4>-&gt; F U N C I O N A L I D A D E S &lt;-</h4>
+            <h4>Funcionalidades</h4>
             <ul>{project.features.map((f) => <li>{f}</li>)}</ul>
           </div>
           <div>
-            <h4>-&gt; T E C N O L O G Í A S &lt;-</h4>
+            <h4>Tecnologías</h4>
             <div class="tags pd-tags">{project.tech.map((t) => <span>{t}</span>)}</div>
-            <h4>-&gt; T É C N I C A S &lt;-</h4>
+            <h4>Técnicas</h4>
             <ul>{project.techniques.map((t) => <li>{t}</li>)}</ul>
-            <h4>-&gt; E S T A D O &lt;-</h4>
-            <p>{project.status}</p>
             {project.link && <a class="button button-small" href={project.link} target="_blank" rel="noreferrer">Ver la aplicación ↗</a>}
           </div>
         </div>
@@ -355,7 +348,8 @@ const projects: Project[] = [
   .pd-thumb:hover { opacity: .85; }
   .pd-thumb.is-active { opacity: 1; border-color: #2878ff; }
   .pd-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; padding: 22px 22px 28px; }
-  .pd-body h4 { margin: 18px 0 8px; color: #8fb6ff; font-family: ui-monospace, Consolas, monospace; font-size: .72rem; font-weight: 700; letter-spacing: .06em; }
+  .pd-body h4 { margin: 22px 0 8px; color: #dce8f7; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.3rem; font-weight: 500; line-height: 1.2; letter-spacing: 0; }
+  .pd-body h4::after { content: ''; display: block; width: 28px; height: 2px; margin-top: 7px; border-radius: 2px; background: #5b9bff; }
   .pd-body > div > h4:first-child { margin-top: 0; }
   .pd-body p, .pd-body li { color: var(--muted); font-size: .84rem; }
   .pd-body ul { margin: 0; padding-left: 18px; }
