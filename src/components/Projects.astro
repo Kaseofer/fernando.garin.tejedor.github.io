@@ -101,7 +101,7 @@ const projects: Project[] = [
     text: 'Plataforma de tiendas online para pymes y comercios de cualquier rubro: almacenes, verdulerías, dietéticas, boutiques. Cada negocio tiene su tienda con su marca, catálogo y opciones de entrega. Promociones (2x1, 3x2, descuentos), venta por unidad o por peso, carrito con cálculo automático, compra en pasos, mapas y geolocalización, y backoffice de pedidos, precios y avisos. Hoy es un prototipo funcional en Angular; el backend está en camino.',
     tags: ['Angular 22', 'TypeScript', 'Leaflet', 'Docker', 'Multi-tenant'],
     accent: 'blue',
-    photo: img('carrito365-multi-negocio.png'),
+    photo: gal('carrito365-tarjeta.jpg'),
     alt: 'Carrito365: una plataforma con tiendas de distintos rubros, cada una con su marca (datos de ejemplo)',
     gallery: [
       { src: gal('carrito365-01-portada.jpg'), caption: 'Cada negocio con su propia tienda online, en computadora y celular.' },
@@ -144,7 +144,7 @@ const projects: Project[] = [
     text: 'Aplicación web para crear, editar, organizar e imprimir photocards personalizadas, con frente y dorso. Editor de fotos con brillo, contraste, sombras e intensidad de color, zoom y rotación; colecciones por grupo y álbum; armado automático de hojas A4 y exportación a PDF listo para imprimir en doble faz. Funciona sin conexión e instalable en el celular; las fotos quedan en el navegador y, si se inicia sesión con el correo, se sincronizan en la nube.',
     tags: ['JavaScript', 'Canvas 2D', 'IndexedDB', 'Supabase', 'jsPDF', 'PWA'],
     accent: 'cyan',
-    photo: img('lulis-photocard.png'),
+    photo: gal('lulis-tarjeta.jpg'),
     alt: "Luli's PhotoCard en computadora y celular: colección de photocards y editor de foto",
     link: 'https://kaseofer.github.io/MyFotoCardsApp/',
     gallery: [
@@ -188,7 +188,7 @@ const projects: Project[] = [
       <article class={`project-card ${project.accent}`}>
         <div class="project-top"><span>{project.number}</span><span>{project.subtitle}</span></div>
         <button class="project-visual project-visual-photo project-open" type="button" data-open={project.id} aria-label={`Ver detalle de ${project.title}`}>
-          <img src={project.photo} alt={project.alt} width="600" height="240" loading="lazy" />
+          <img src={project.photo} alt={project.alt} width="1400" height="788" loading="lazy" />
           <strong class="project-count">{project.gallery.length > 1 ? `${project.gallery.length} imágenes · Ver galería` : 'Ver detalle'}</strong>
         </button>
         <h3>{project.title}</h3>
@@ -318,7 +318,7 @@ const projects: Project[] = [
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-card { display: flex; flex-direction: column; }
   .project-card > p { flex-grow: 0; }
-  .project-open { position: relative; width: calc(100% + 40px); height: 240px; padding: 0; border-left: 0; border-right: 0; cursor: zoom-in; font: inherit; color: inherit; }
+  .project-open { position: relative; width: calc(100% + 40px); height: auto; aspect-ratio: 16 / 9; padding: 0; border-left: 0; border-right: 0; cursor: zoom-in; font: inherit; color: inherit; }
   .project-open img { transition: transform .4s ease; }
   .project-open:hover img { transform: scale(1.03); }
   .project-count { position: absolute; right: 12px; bottom: 12px; padding: 5px 11px; border: 1px solid #ffffff2e; border-radius: 99px; background: #07111fd9; color: #dbe7f5; font-size: .68rem; font-weight: 700; letter-spacing: .02em; backdrop-filter: blur(8px); }
@@ -363,7 +363,7 @@ const projects: Project[] = [
 
   @media (max-width: 760px) {
     .projects-grid { grid-template-columns: 1fr; }
-    .project-open { height: 190px; }
+    .project-open { height: auto; }
     .pd { inset: 0; margin: 0; width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border: 0; border-radius: 0; }
     .pd-inner { max-height: 100dvh; }
     .pd-gallery { padding: 12px 12px 0; }
